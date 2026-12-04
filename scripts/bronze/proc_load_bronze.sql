@@ -34,7 +34,7 @@ BEGIN
         TRUNCATE TABLE bronze.dailyActivity_merged;
 
 	PRINT '>> Inserting Data Into: bronze.dailyActivity_merged';
-	BULK INSERT bronze.dailyActivity_merged FROM 'C:\Users\Theo\Documents\mita\Objectif 2026\Projets\FitBit\fitbit\clean\dailyActivity_clean.csv'
+	BULK INSERT bronze.dailyActivity_merged FROM 'C:\Users\Documents\fitbit\clean\dailyActivity_clean.csv'
 	WITH 
 	(
 		FORMAT = 'CSV',
@@ -55,7 +55,7 @@ BEGIN
         TRUNCATE TABLE bronze.minuteCaloriesNarrow;
 
 	PRINT '>> Inserting Data Into: bronze.minuteCaloriesNarrow';
-	BULK INSERT bronze.minuteCaloriesNarrow FROM 'C:\Users\Theo\Documents\mita\Objectif 2026\Projets\FitBit\fitbit\clean\minuteCaloriesNarrow_cleaned.csv'
+	BULK INSERT bronze.minuteCaloriesNarrow FROM 'C:\Users\Documents\fitbit\clean\minuteCaloriesNarrow_cleaned.csv'
 	WITH 
 	(
 		FORMAT = 'CSV',
@@ -76,7 +76,7 @@ BEGIN
         TRUNCATE TABLE bronze.weightLogInfo;
 
 	PRINT '>> Inserting Data Into: bronze.weightLogInfo';
-	BULK INSERT bronze.weightLogInfo FROM 'C:\Users\Theo\Documents\mita\Objectif 2026\Projets\FitBit\fitbit\clean\weightLogInfo.csv'
+	BULK INSERT bronze.weightLogInfo FROM 'C:\Users\Documents\fitbit\clean\weightLogInfo.csv'
 	WITH 
 	(
 		FORMAT = 'CSV',
@@ -97,7 +97,7 @@ BEGIN
         TRUNCATE TABLE bronze.minuteMETsNarrow;
 
 	PRINT '>> Inserting Data Into: bronze.minuteMETsNarrow';
-	BULK INSERT bronze.minuteMETsNarrow FROM 'C:\Users\Theo\Documents\mita\Objectif 2026\Projets\FitBit\fitbit\clean\minuteMETsNarrow.csv'
+	BULK INSERT bronze.minuteMETsNarrow FROM 'C:\Users\Documents\fitbit\clean\minuteMETsNarrow.csv'
 	WITH 
 	(
 		FORMAT = 'CSV',
@@ -118,7 +118,7 @@ BEGIN
         TRUNCATE TABLE bronze.hourlyCalories;
 
 	PRINT '>> Inserting Data Into: bronze.hourlyCalories';
-	BULK INSERT bronze.hourlyCalories FROM 'C:\Users\Theo\Documents\mita\Objectif 2026\Projets\FitBit\fitbit\clean\hourlyCalories.csv'
+	BULK INSERT bronze.hourlyCalories FROM 'C:\Users\Documents\fitbit\clean\hourlyCalories.csv'
 	WITH 
 	(
 		FORMAT = 'CSV',
@@ -139,7 +139,7 @@ BEGIN
         TRUNCATE TABLE bronze.heartrate_seconds;
 
 	PRINT '>> Inserting Data Into: bronze.heartrate_seconds';
-	BULK INSERT bronze.heartrate_seconds FROM 'C:\Users\Theo\Documents\mita\Objectif 2026\Projets\FitBit\fitbit\clean\heartrate_seconds.csv'
+	BULK INSERT bronze.heartrate_seconds FROM 'C:\Users\Documents\fitbit\clean\heartrate_seconds.csv'
 	WITH 
 	(
 		FORMAT = 'CSV',
@@ -160,7 +160,7 @@ BEGIN
         TRUNCATE TABLE bronze.minuteSleep;
 
 	PRINT '>> Inserting Data Into: bronze.minuteSleep';
-	BULK INSERT bronze.minuteSleep FROM 'C:\Users\Theo\Documents\mita\Objectif 2026\Projets\FitBit\fitbit\clean\minuteSleep.csv'
+	BULK INSERT bronze.minuteSleep FROM 'C:\Users\Documents\fitbit\clean\minuteSleep.csv'
 	WITH 
 	(
 		FORMAT = 'CSV',
@@ -181,7 +181,7 @@ BEGIN
         TRUNCATE TABLE bronze.hourlyIntensities;
 
 	PRINT '>> Inserting Data Into: bronze.hourlyIntensities';
-	BULK INSERT bronze.hourlyIntensities FROM 'C:\Users\Theo\Documents\mita\Objectif 2026\Projets\FitBit\fitbit\clean\hourlyIntensities.csv'
+	BULK INSERT bronze.hourlyIntensities FROM 'C:\Users\Documents\fitbit\clean\hourlyIntensities.csv'
 	WITH 
 	(
 		FORMAT = 'CSV',
@@ -202,7 +202,7 @@ BEGIN
         TRUNCATE TABLE bronze.hourlySteps;
 
 	PRINT '>> Inserting Data Into: bronze.hourlySteps';
-	BULK INSERT bronze.hourlySteps FROM 'C:\Users\Theo\Documents\mita\Objectif 2026\Projets\FitBit\fitbit\clean\hourlySteps.csv'
+	BULK INSERT bronze.hourlySteps FROM 'C:\Users\Documents\fitbit\clean\hourlySteps.csv'
 	WITH 
 	(
 		FORMAT = 'CSV',
@@ -223,7 +223,7 @@ BEGIN
 			TRUNCATE TABLE bronze.minuteStepsNarrow;
 
 	PRINT '>> Inserting Data Into: bronze.minuteStepsNarrow';
-	BULK INSERT bronze.minuteStepsNarrow FROM 'C:\Users\Theo\Documents\mita\Objectif 2026\Projets\FitBit\fitbit\clean\minuteStepsNarrow.csv'
+	BULK INSERT bronze.minuteStepsNarrow FROM 'C:\Users\Documents\fitbit\clean\minuteStepsNarrow.csv'
 	WITH 
 	(
 		FORMAT = 'CSV',
@@ -244,7 +244,7 @@ BEGIN
 			TRUNCATE TABLE  bronze.minuteIntensitiesNarrow;
 
 	PRINT '>> Inserting Data Into: bronze.minuteIntensitiesNarrow';
-	BULK INSERT bronze.minuteIntensitiesNarrow FROM 'C:\Users\Theo\Documents\mita\Objectif 2026\Projets\FitBit\fitbit\clean\minuteIntensitiesNarrow.csv'
+	BULK INSERT bronze.minuteIntensitiesNarrow FROM 'C:\Users\Documents\fitbit\clean\minuteIntensitiesNarrow.csv'
 	WITH 
 	(
 		FORMAT = 'CSV',
@@ -265,7 +265,7 @@ BEGIN
 			TRUNCATE TABLE  bronze.sleepDay;
 
 	PRINT '>> Inserting Data Into: bronze.sleepDay';
-	BULK INSERT bronze.sleepDay FROM 'C:\Users\Theo\Documents\mita\Objectif 2026\Projets\FitBit\fitbit\clean\sleepDay.csv'
+	BULK INSERT bronze.sleepDay FROM 'C:\Users\Documents\fitbit\clean\sleepDay.csv'
 	WITH 
 	(
 		FORMAT = 'CSV',
