@@ -132,6 +132,12 @@ FROM bronze.heartrate_seconds
 WHERE Heartrate <= 0 OR Heartrate > 220;
 
 -- Data aggregation and convertion of seconds to days
+SELECT
+	MIN(min_heartrate) AS min_min_heart,
+	MAX(min_heartrate) AS max_min_heart,
+	MIN(max_heartrate) AS min_max_heart,
+	MAX(max_heartrate) AS max_max_heart
+FROM (
 SELECT 
 	Id,
 	CAST(Time_sec AS DATE) AS ActivityDate,
@@ -139,7 +145,7 @@ SELECT
 	MIN(Heartrate) AS min_heartrate,
 	MAX(Heartrate) AS max_heartrate
 FROM bronze.heartrate_seconds
-GROUP BY Id, CAST(Time_sec AS DATE);
+GROUP BY Id, CAST(Time_sec AS DATE))t;
 
 -- Convert seconds to hours
 SELECT 
