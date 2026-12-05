@@ -9,7 +9,7 @@ Script Purpose:
 =======================================================================================
 */
 
--- silver.dailyActivity_merged table creation
+-- silver.minuteMETsNarrow table creation
 IF OBJECT_ID('silver.minuteMETsNarrow', 'U') IS NOT NULL
     DROP TABLE silver.minuteMETsNarrow;
 
