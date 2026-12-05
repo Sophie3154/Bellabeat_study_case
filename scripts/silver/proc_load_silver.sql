@@ -246,6 +246,34 @@ BEGIN
 	PRINT '>> Load Duration: ' + CAST(DATEDIFF(second, @start_time, @end_time) AS NVARCHAR) + ' seconds';
 	PRINT '-----------------------------';
 
+	SET @start_time = GETDATE();
+	  PRINT '>> Truncating Table: silver.minuteIntensitiesNarrow';
+	  TRUNCATE TABLE silver.minuteIntensitiesNarrow;
+	  PRINT '>> Inserting Data Into: silver.minuteIntensitiesNarrow';
+	
+	  INSERT INTO silver.minuteIntensitiesNarrow (
+				Id,
+				ActivityMinute,
+				Intensity,
+				Activity_Level
+	 )
+	
+	 SELECT 
+		Id,
+		ActivityMinute,
+		Intensity,
+		CASE WHEN Intensity = 0 THEN 'Rest'
+			 WHEN Intensity = 1 THEN 'Light Activity'
+			 WHEN Intensity = 2 THEN 'Moderate Activity'
+			 WHEN Intensity = 3 THEN 'High-Intensity Activity'
+			 ELSE 'N/A'
+		END AS Activity_Level
+	 FROM bronze.minuteIntensitiesNarrow;
+
+	 SET @end_time = GETDATE();
+	 PRINT '>> Load Duration: ' + CAST(DATEDIFF(second, @start_time, @end_time) AS NVARCHAR) + ' seconds';
+	 PRINT '-----------------------------';
+
 	  SET @start_time = GETDATE();
 	  PRINT '>> Truncating Table: silver.minuteSleep';
 	  TRUNCATE TABLE silver.minuteSleep;
