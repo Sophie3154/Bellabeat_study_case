@@ -270,7 +270,7 @@ FROM bronze.minuteCaloriesNarrow
 WHERE Calories = 0;
 
 -- ========================================================
--- minuteCaloriesNarrow
+-- minuteIntensitiesNarrow
 -- ========================================================
 
 -- Check for duplicates
