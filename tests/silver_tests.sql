@@ -131,7 +131,7 @@ SELECT
 FROM bronze.heartrate_seconds
 WHERE Heartrate <= 0 OR Heartrate > 220;
 
--- Data exploration
+-- Data aggregation and convertion of seconds to days
 SELECT 
 	Id,
 	CAST(Time_sec AS DATE) AS ActivityDate,
@@ -140,6 +140,14 @@ SELECT
 	MAX(Heartrate) AS max_heartrate
 FROM bronze.heartrate_seconds
 GROUP BY Id, CAST(Time_sec AS DATE);
+
+-- Convert seconds to hours
+SELECT 
+	Id,
+	DATETRUNC(hour, Time_sec) AS ActivityHour,
+	Heartrate
+FROM bronze.heartrate_seconds
+GROUP BY Id, DATETRUNC(hour, Time_sec), Heartrate;
 
 -- ========================================================
 -- hourlyCalories
