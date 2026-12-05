@@ -141,15 +141,19 @@ BEGIN
 	INSERT INTO silver.heartrate_hour (
 			Id,
 			ActivityHour,
-			Heartrate
+			avg_heartrate_hour,
+			min_heartrate_hour,
+			max_heartrate_hour
 	)
 
 	SELECT 
 		Id,
 		DATETRUNC(hour, Time_sec) AS ActivityHour,
-		Heartrate
+		ROUND(AVG(CAST(Heartrate AS FLOAT)),2) AS avg_heartrate_hour,
+		MIN(Heartrate) AS min_heartrate_hour,
+		MAX(Heartrate) AS max_heartrate_hour
 	FROM bronze.heartrate_seconds
-	GROUP BY Id, DATETRUNC(hour, Time_sec), Heartrate;
+	GROUP BY Id, DATETRUNC(hour, Time_sec);
 	
 	SET @end_time = GETDATE();
 	PRINT '>> Load Duration: ' + CAST(DATEDIFF(second, @start_time, @end_time) AS NVARCHAR) + ' seconds';
