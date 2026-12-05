@@ -54,6 +54,16 @@ CREATE TABLE silver.heartrate_day (
 	max_heartrate INT
 );
 
+-- silver.heartrate_hour table creation
+IF OBJECT_ID('silver.heartrate_hour', 'U') IS NOT NULL
+    DROP TABLE silver.heartrate_hour;
+
+CREATE TABLE silver.heartrate_hour (
+    Id BIGINT NOT NULL,
+    ActivityHour DATETIME2,
+	Heartrate INT
+);
+
 -- silver.hourlyCalories table creation
 IF OBJECT_ID('silver.hourlyCalories', 'U') IS NOT NULL
     DROP TABLE silver.hourlyCalories;
