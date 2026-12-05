@@ -132,6 +132,28 @@ BEGIN
 	SET @end_time = GETDATE();
     PRINT '>> Load Duration: ' + CAST(DATEDIFF(second, @start_time, @end_time) AS NVARCHAR) + ' seconds';
     PRINT '-----------------------------';
+
+	SET @start_time = GETDATE();
+	PRINT '>> Truncating Table: silver.heartrate_hour';
+	TRUNCATE TABLE silver.heartrate_hour;
+	PRINT '>> Inserting Data Into: silver.heartrate_hour';
+
+	INSERT INTO silver.heartrate_hour (
+			Id,
+			ActivityHour,
+			Heartrate
+	)
+
+	SELECT 
+		Id,
+		DATETRUNC(hour, Time_sec) AS ActivityHour,
+		Heartrate
+	FROM bronze.heartrate_seconds
+	GROUP BY Id, DATETRUNC(hour, Time_sec), Heartrate;
+	
+	SET @end_time = GETDATE();
+	PRINT '>> Load Duration: ' + CAST(DATEDIFF(second, @start_time, @end_time) AS NVARCHAR) + ' seconds';
+	PRINT '-----------------------------';
 	
 	SET @start_time = GETDATE();
 	PRINT '>> Truncating Table: silver.hourlyCalories';
