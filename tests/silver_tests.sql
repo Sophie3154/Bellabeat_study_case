@@ -157,16 +157,19 @@ GROUP BY Id, DATETRUNC(hour, Time_sec), Heartrate;
 
 -- -- Check for id count and min/max heartrate values
 SELECT
-	COUNT(DISTINCT Id) AS id_nb,
-	MIN(Heartrate) AS min_heartrate,
-	MAX(Heartrate) AS max_heartrate
-FROM(
+	MIN(min_heartrate_hour) AS min_min_heart_h,
+	MAX(min_heartrate_hour) AS max_min_heart_h,
+	MIN(max_heartrate_hour) AS min_max_heart_h,
+	MAX(max_heartrate_hour) AS max_max_heart_h
+FROM (
 SELECT 
 	Id,
 	DATETRUNC(hour, Time_sec) AS ActivityHour,
-	Heartrate
+	ROUND(AVG(CAST(Heartrate AS FLOAT)),2) AS avg_heartrate_hour,
+	MIN(Heartrate) AS min_heartrate_hour,
+	MAX(Heartrate) AS max_heartrate_hour
 FROM bronze.heartrate_seconds
-GROUP BY Id, DATETRUNC(hour, Time_sec), Heartrate)t;
+GROUP BY Id, DATETRUNC(hour, Time_sec))t;
 
 -- ========================================================
 -- hourlyCalories
