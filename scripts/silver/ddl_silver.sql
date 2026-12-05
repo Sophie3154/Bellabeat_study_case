@@ -107,6 +107,17 @@ CREATE TABLE silver.minuteCaloriesNarrow (
 	Calories FLOAT
 );
 
+-- silver.minuteIntensitiesNarrow table creation
+IF OBJECT_ID('silver.minuteIntensitiesNarrow', 'U') IS NOT NULL
+    DROP TABLE silver.minuteIntensitiesNarrow;
+
+CREATE TABLE silver.minuteIntensitiesNarrow (
+    Id BIGINT NOT NULL,
+    ActivityMinute DATETIME2,
+	Intensity INT,
+    Activity_Level VARCHAR(30)
+);
+
 -- silver.minuteSleep table creation
 IF OBJECT_ID('silver.minuteSleep', 'U') IS NOT NULL
     DROP TABLE silver.minuteSleep;
