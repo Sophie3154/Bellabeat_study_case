@@ -61,7 +61,9 @@ IF OBJECT_ID('silver.heartrate_hour', 'U') IS NOT NULL
 CREATE TABLE silver.heartrate_hour (
     Id BIGINT NOT NULL,
     ActivityHour DATETIME2,
-	Heartrate INT
+	avg_heartrate_hour FLOAT,
+	min_heartrate_hour INT,
+	max_heartrate_hour INT
 );
 
 -- silver.hourlyCalories table creation
